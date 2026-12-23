@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Dots and Boxes — Two-Player Pass-and-Play</title>
+  <meta name="description" content="Modern, mobile-first client-only Dots and Boxes for two players. Pass-and-play, three board sizes, undo, move history, and stats — no account, plays offline." />
+  <meta name="theme-color" content="#0F172A" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/styles/tokens.css?v=20261223-d07b001" />
+  <link rel="stylesheet" href="src/styles/app.css?v=20261223-d07b001" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Dots &amp; Boxes" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i class="mini-box p0"></i><i class="mini-box p1"></i></span>
+        <div><div class="brand-name">Dots and Boxes</div><div class="brand-sub">Two players, one grid</div></div>
+      </div>
+      <div class="topbar-actions">
+        <button id="stats-btn" class="icon-btn" aria-label="Statistics" title="Statistics">▦</button>
+        <button id="rules-btn" class="icon-btn" aria-label="How to play" title="How to play">?</button>
+        <button id="theme-btn" class="icon-btn" aria-label="Cycle theme" title="Theme">◐</button>
+        <button id="sound-btn" class="icon-btn" aria-label="Toggle sound" title="Sound">♪</button>
+      </div>
+    </header>
+
+    <section class="players" aria-label="Players and score">
+      <div class="player-card" id="card-0">
+        <button class="color-chip" id="chip-0" aria-label="Change player 1 color" title="Tap to change color"></button>
+        <input id="name-0" class="name-input" value="Player 1" maxlength="16" aria-label="Player 1 name" />
+        <span class="player-score" id="score-0">0</span>
+      </div>
+      <div class="turn-label" id="turn-label">Player 1 to move</div>
+      <div class="player-card" id="card-1">
+        <button class="color-chip" id="chip-1" aria-label="Change player 2 color" title="Tap to change color"></button>
+        <input id="name-1" class="name-input" value="Player 2" maxlength="16" aria-label="Player 2 name" />
+        <span class="player-score" id="score-1">0</span>
+      </div>
+    </section>
+
+    <div class="size-row" role="group" aria-label="Board size">
+      <button class="size-btn" data-size="3">3 × 3</button>
+      <button class="size-btn" data-size="5">5 × 5</button>
+      <button class="size-btn" data-size="7">7 × 7</button>
+    </div>
+
+    <main class="board-wrap">
+      <div id="board" class="board" role="grid" aria-label="Dots and Boxes board"></div>
+      <div id="over-overlay" class="overlay" hidden>
+        <p class="win-title" id="over-title">Game over</p>
+        <p class="win-detail" id="over-detail"></p>
+        <div class="win-actions">
+          <button id="rematch-btn" class="btn btn-primary">Rematch</button>
+          <button id="review-btn" class="btn btn-secondary">Review board</button>
+        </div>
+      </div>
+    </main>
+
+    <section class="controls">
+      <div class="tool-row">
+        <button id="undo-btn" class="tool-btn">↩<span>Undo</span></button>
+        <button id="restart-btn" class="tool-btn">⟲<span>Restart</span></button>
+      </div>
+      <details class="history-box">
+        <summary>Move history <span id="move-count"></span></summary>
+        <ol id="history" class="history"></ol>
+      </details>
+    </section>
+
+    <footer class="foot">Client-only — game and stats stay in your browser.</footer>
+  </div>
+
+  <dialog id="rules-dialog" class="sheet">
+    <h2>How to play</h2>
+    <p>Two players share one grid of dots. Take turns drawing one line between two neighboring dots — tap or click the space between dots.</p>
+    <ul>
+      <li>Complete the fourth side of a box to claim it in your color.</li>
+      <li>Claiming a box earns you <strong>another turn</strong>. Chain boxes together to run up the score.</li>
+      <li>One line can complete two boxes at once.</li>
+      <li>When every box is claimed, the player with more boxes wins. Equal boxes is a draw.</li>
+      <li>Beware the long chain: opening a row of three-sided boxes hands them all to your opponent.</li>
+      <li>Edit player names above the board, tap a color chip to change colors, and pick a 3 × 3, 5 × 5, or 7 × 7 grid.</li>
+    </ul>
+    <h3>Install on your phone</h3>
+    <ul>
+      <li><strong>Android:</strong> Tap <strong>Install app</strong> when it appears, or open the browser menu and choose <strong>Install app</strong>.</li>
+      <li><strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share</strong> button, then <strong>Add to Home Screen</strong>.</li>
+      <li><strong>Desktop Chrome / Edge:</strong> Click the install icon in the address bar.</li>
+    </ul>
+    <p>Installed, the game opens full-screen and works offline. Your stats stay on this device.</p>
+    <button class="btn btn-primary" data-close>Got it</button>
+  </dialog>
+
+  <dialog id="stats-dialog" class="sheet">
+    <h2>Statistics</h2>
+    <div id="stats-body"></div>
+    <button class="btn btn-primary" data-close>Close</button>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="src/app.js?v=20261223-d07b001"></script>
+</body>
+</html>
